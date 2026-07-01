@@ -39,8 +39,8 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Run scroll reveal observer whenever we toggle views or change user
-  useScrollReveal(view);
+  // Run scroll reveal observer whenever we toggle views or when loading finishes
+  useScrollReveal(isLoading ? 'loading' : view);
 
   const handleLoginSuccess = (user) => {
     setCurrentUser(user);
